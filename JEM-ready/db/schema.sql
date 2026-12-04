@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS admins (
+ id SERIAL PRIMARY KEY, email TEXT UNIQUE NOT NULL, password_hash TEXT NOT NULL,
+ role TEXT NOT NULL DEFAULT 'admin' CHECK (role IN ('owner','admin')),
+ totp_secret TEXT, totp_enabled BOOLEAN NOT NULL DEFAULT FALSE,
+ must_change_password BOOLEAN NOT NULL DEFAULT FALSE,
+ created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE TABLE IF NOT EXISTS site_settings (
+ key TEXT PRIMARY KEY, value TEXT NOT NULL, updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
